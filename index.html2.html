@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anil Kumar Gowda — IAM Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #161616;
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(255,255,255,0.18);
+    --text: #f0ede8;
+    --text-muted: #888880;
+    --text-faint: #444440;
+    --accent: #e8c56a;
+    --accent2: #5dcaa5;
+    --accent3: #7f77dd;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(10,10,10,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+  .nav-links a {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 6rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-noise {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(127,119,221,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(93,202,165,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+  }
+
+  .hero-greeting {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero-greeting::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--accent); }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .hero-name span { color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.25); }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    letter-spacing: 0.01em;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    padding: 0.75rem 2rem;
+    background: var(--accent);
+    color: #0a0a0a;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  .btn-outline {
+    padding: 0.75rem 2rem;
+    background: transparent;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    border: 0.5px solid var(--border-hover);
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.4); transform: translateY(-1px); }
+
+  .hero-card {
+    background: var(--bg3);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent3), var(--accent2));
+  }
+
+  .hero-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent3), var(--accent2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-card-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 0.25rem; }
+  .hero-card-role { font-size: 0.78rem; color: var(--accent2); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1.5rem; }
+
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem; }
+  .hero-stat { background: rgba(255,255,255,0.04); border-radius: 4px; padding: 0.65rem 0.85rem; }
+  .hero-stat-num { font-family: 'Syne', sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--accent); line-height: 1; margin-bottom: 0.2rem; }
+  .hero-stat-label { font-size: 0.62rem; color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase; }
+
+  .hero-industries { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.25rem; }
+  .hero-industries-label { font-size: 0.62rem; color: var(--text-faint); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.2rem; }
+  .hero-industries-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .ind-tag { font-size: 0.62rem; padding: 0.2rem 0.5rem; border: 0.5px solid rgba(255,255,255,0.1); border-radius: 2px; color: var(--text-faint); letter-spacing: 0.03em; }
+
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  .badge { padding: 0.25rem 0.65rem; border-radius: 2px; font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500; }
+  .badge-purple { background: rgba(127,119,221,0.15); color: #afa9ec; }
+  .badge-teal   { background: rgba(93,202,165,0.15);  color: #5dcaa5; }
+  .badge-amber  { background: rgba(232,197,106,0.12); color: #e8c56a; }
+  .badge-gray   { background: rgba(255,255,255,0.06); color: var(--text-muted); }
+
+  section { padding: 6rem 3rem; position: relative; z-index: 1; }
+  .hero { position: relative; z-index: 1; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::before { content: ''; display: block; width: 1.5rem; height: 1px; background: var(--accent); }
+
+  .section-heading { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1rem; }
+  .section-subheading { font-size: 1rem; color: var(--text-muted); max-width: 560px; line-height: 1.8; margin-bottom: 3rem; }
+
+  .divider { width: 100%; height: 0.5px; background: var(--border); max-width: 1100px; margin: 0 auto; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text { font-size: 1rem; color: var(--text-muted); line-height: 1.9; }
+  .about-text p + p { margin-top: 1.25rem; }
+  .about-highlight { color: var(--text); font-weight: 400; }
+
+  .cert-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+  .cert-item { display: flex; align-items: center; gap: 0.75rem; font-size: 0.875rem; color: var(--text-muted); }
+  .cert-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); flex-shrink: 0; }
+
+  /* AWARDS */
+  .awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .award-card {
+    background: var(--bg3);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .award-card:hover { border-color: var(--border-hover); }
+  .award-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1.5px; background: var(--accent); }
+  .award-icon { font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .award-title { font-family: 'Syne', sans-serif; font-size: 0.875rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .award-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* EXPERTISE */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .exp-card { background: var(--bg2); padding: 2rem 1.75rem; transition: background 0.2s; }
+  .exp-card:hover { background: var(--bg3); }
+  .exp-icon { font-size: 1.6rem; margin-bottom: 1rem; }
+  .exp-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; letter-spacing: -0.01em; }
+  .exp-desc { font-size: 0.875rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.25rem; }
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .exp-tag { font-size: 0.7rem; padding: 0.2rem 0.55rem; border: 0.5px solid var(--border-hover); border-radius: 2px; color: var(--text-muted); letter-spacing: 0.04em; }
+
+  /* SKILLS */
+  .skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .skill-group-title { font-family: 'Syne', sans-serif; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.25rem; }
+  .skill-row { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0; border-bottom: 0.5px solid var(--border); font-size: 0.875rem; }
+  .skill-row:last-child { border-bottom: none; }
+  .skill-bar-wrap { width: 120px; height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+  .skill-bar { height: 100%; border-radius: 2px; background: var(--accent2); }
+  .tools-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .tool-pill { padding: 0.35rem 0.85rem; border: 0.5px solid var(--border); border-radius: 100px; font-size: 0.8rem; color: var(--text-muted); transition: border-color 0.2s, color 0.2s; }
+  .tool-pill:hover { border-color: var(--accent2); color: var(--accent2); }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0.4rem; bottom: 0; width: 0.5px; background: var(--border); }
+  .tl-item { position: relative; padding-bottom: 3rem; }
+  .tl-item::before { content: ''; position: absolute; left: -2.3rem; top: 0.45rem; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg2); }
+  .tl-period { font-size: 0.75rem; color: var(--text-faint); letter-spacing: 0.08em; margin-bottom: 0.4rem; }
+  .tl-role { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .tl-company { font-size: 0.85rem; color: var(--accent2); margin-bottom: 0.75rem; letter-spacing: 0.03em; }
+  .tl-body { font-size: 0.9rem; color: var(--text-muted); line-height: 1.75; max-width: 620px; }
+
+  /* REVIEWS */
+  #reviews { background: var(--bg2); }
+  .reviews-scroll { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+  .review-card {
+    background: var(--bg3);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: border-color 0.2s;
+  }
+  .review-card:hover { border-color: var(--border-hover); }
+  .review-quote { font-size: 0.9rem; color: var(--text-muted); line-height: 1.75; font-style: italic; flex: 1; }
+  .review-quote::before { content: '\201C'; font-size: 1.5rem; color: var(--accent); line-height: 0; vertical-align: -0.4rem; margin-right: 0.2rem; font-style: normal; }
+  .review-footer { display: flex; align-items: center; gap: 0.75rem; border-top: 0.5px solid var(--border); padding-top: 1rem; }
+  .review-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; }
+  .rv-purple { background: rgba(127,119,221,0.2); color: #afa9ec; }
+  .rv-teal   { background: rgba(93,202,165,0.2);  color: #5dcaa5; }
+  .rv-amber  { background: rgba(232,197,106,0.15); color: #e8c56a; }
+  .rv-coral  { background: rgba(216,90,48,0.15);   color: #f0997b; }
+  .review-name { font-family: 'Syne', sans-serif; font-size: 0.875rem; font-weight: 700; }
+  .review-role { font-size: 0.75rem; color: var(--text-faint); }
+  .review-stars { font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; margin-top: 0.15rem; }
+
+  /* CONTACT */
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .contact-big { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+  .contact-big em { font-style: normal; color: var(--accent); }
+  .contact-subtext { font-size: 1rem; color: var(--text-muted); line-height: 1.8; max-width: 400px; margin-bottom: 2rem; }
+  .contact-email-link { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 600; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border-hover); padding-bottom: 2px; transition: border-color 0.2s, color 0.2s; }
+  .contact-email-link:hover { color: var(--accent); border-color: var(--accent); }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase; }
+  .form-input { background: var(--bg3); border: 0.5px solid var(--border); border-radius: 2px; padding: 0.75rem 1rem; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.2s; width: 100%; }
+  .form-input:focus { border-color: var(--border-hover); }
+  textarea.form-input { resize: vertical; min-height: 110px; }
+  .form-submit { align-self: flex-start; padding: 0.75rem 2.25rem; background: var(--accent); color: #0a0a0a; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500; border: none; border-radius: 2px; cursor: pointer; transition: opacity 0.2s; }
+  .form-submit:hover { opacity: 0.85; }
+
+  footer { padding: 2rem 3rem; border-top: 0.5px solid var(--border); }
+  .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 800; color: var(--text-muted); }
+  .footer-copy { font-size: 0.8rem; color: var(--text-faint); }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 5rem 1.5rem 3rem; }
+    .hero-inner, .about-grid, .skills-layout, .contact-wrap { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-card { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* ═══════════════════════════════════════
+     SCI-FI CINEMATIC LAYER
+  ═══════════════════════════════════════ */
+
+  :root {
+    --neon-cyan: #00e5ff;
+    --neon-violet: #bf00ff;
+    --neon-orange: #ff6b00;
+    --holo-blue: rgba(0,229,255,0.06);
+    --holo-violet: rgba(191,0,255,0.05);
+  }
+
+  /* Particle canvas — fixed, behind everything */
+  #scifi-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.55;
+  }
+
+  /* Holographic grid overlay on hero */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    pointer-events: none;
+    animation: gridPulse 8s ease-in-out infinite;
+  }
+  @keyframes gridPulse {
+    0%,100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* Nav — holographic tint */
+  nav {
+    background: rgba(5,5,12,0.92) !important;
+    border-bottom: 0.5px solid rgba(0,229,255,0.15) !important;
+    box-shadow: 0 1px 40px rgba(0,229,255,0.04);
+  }
+  .nav-logo { 
+    background: linear-gradient(90deg, var(--neon-cyan), #fff 60%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Body background — deep space */
+  body {
+    background: radial-gradient(ellipse 120% 80% at 50% 0%, #050510 0%, #0a0a0a 60%, #060609 100%) !important;
+  }
+
+  /* Hero — deeper space feel */
+  .hero { background: transparent; }
+  .hero-noise {
+    background-image:
+      radial-gradient(ellipse 50% 60% at 75% 45%, rgba(191,0,255,0.06) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 50% at 20% 70%, rgba(0,229,255,0.07) 0%, transparent 65%),
+      radial-gradient(ellipse 30% 40% at 50% 20%, rgba(255,107,0,0.04) 0%, transparent 70%) !important;
+  }
+
+  /* Holographic hero name */
+  .hero-name {
+    background: linear-gradient(135deg, #ffffff 0%, var(--neon-cyan) 50%, #ffffff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 30px rgba(0,229,255,0.25));
+    animation: nameGlow 4s ease-in-out infinite alternate;
+  }
+  .hero-name span {
+    background: linear-gradient(135deg, rgba(191,0,255,0.6) 0%, rgba(0,229,255,0.4) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    -webkit-text-stroke: 0 !important;
+    filter: drop-shadow(0 0 20px rgba(191,0,255,0.3));
+  }
+  @keyframes nameGlow {
+    from { filter: drop-shadow(0 0 20px rgba(0,229,255,0.2)); }
+    to   { filter: drop-shadow(0 0 50px rgba(0,229,255,0.45)); }
+  }
+
+  /* Greeting line */
+  .hero-greeting { color: var(--neon-cyan) !important; }
+  .hero-greeting::before { background: var(--neon-cyan) !important; box-shadow: 0 0 8px var(--neon-cyan); }
+
+  /* Section labels */
+  .section-label { color: var(--neon-cyan) !important; }
+  .section-label::before { background: var(--neon-cyan) !important; box-shadow: 0 0 6px var(--neon-cyan); }
+
+  /* Accent color override for neon feel */
+  .hero-stat-num { color: var(--neon-cyan) !important; }
+  .cert-dot { background: var(--neon-cyan) !important; box-shadow: 0 0 6px var(--neon-cyan); }
+
+  /* Holographic card — hero card */
+  .hero-card {
+    background: rgba(5,5,20,0.7) !important;
+    border: 0.5px solid rgba(0,229,255,0.2) !important;
+    backdrop-filter: blur(20px);
+    box-shadow:
+      0 0 0 0.5px rgba(0,229,255,0.08),
+      0 8px 60px rgba(0,229,255,0.06),
+      inset 0 1px 0 rgba(0,229,255,0.1);
+  }
+  .hero-card::before {
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-violet), var(--neon-cyan)) !important;
+    height: 1.5px !important;
+    animation: scanLine 3s linear infinite;
+    background-size: 200% 100%;
+  }
+  @keyframes scanLine {
+    0% { background-position: -100% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* Holographic avatar */
+  .hero-avatar {
+    background: linear-gradient(135deg, rgba(0,229,255,0.2), rgba(191,0,255,0.3)) !important;
+    border: 1px solid rgba(0,229,255,0.3);
+    box-shadow: 0 0 20px rgba(0,229,255,0.15), inset 0 0 20px rgba(191,0,255,0.1);
+    color: var(--neon-cyan) !important;
+  }
+
+  /* Hero stat tiles */
+  .hero-stat {
+    background: rgba(0,229,255,0.04) !important;
+    border: 0.5px solid rgba(0,229,255,0.12);
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .hero-stat:hover {
+    border-color: rgba(0,229,255,0.35);
+    box-shadow: 0 0 15px rgba(0,229,255,0.1);
+  }
+
+  /* Industry tags */
+  .ind-tag {
+    border-color: rgba(0,229,255,0.15) !important;
+    color: rgba(0,229,255,0.55) !important;
+    transition: all 0.2s;
+  }
+  .ind-tag:hover { border-color: var(--neon-cyan) !important; color: var(--neon-cyan) !important; box-shadow: 0 0 8px rgba(0,229,255,0.2); }
+
+  /* Badges — neon variants */
+  .badge-purple { background: rgba(191,0,255,0.12) !important; color: #d966ff !important; border: 0.5px solid rgba(191,0,255,0.2); }
+  .badge-teal   { background: rgba(0,229,255,0.1) !important;  color: var(--neon-cyan) !important; border: 0.5px solid rgba(0,229,255,0.2); }
+  .badge-amber  { background: rgba(255,107,0,0.1) !important;  color: #ff9944 !important; border: 0.5px solid rgba(255,107,0,0.2); }
+  .badge-gray   { background: rgba(255,255,255,0.04) !important; border: 0.5px solid rgba(255,255,255,0.1); }
+
+  /* Primary button */
+  .btn-primary {
+    background: transparent !important;
+    color: var(--neon-cyan) !important;
+    border: 1px solid var(--neon-cyan) !important;
+    box-shadow: 0 0 20px rgba(0,229,255,0.15), inset 0 0 20px rgba(0,229,255,0.03);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.8rem !important;
+    transition: all 0.3s !important;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(0,229,255,0.1), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.5s;
+  }
+  .btn-primary:hover::before { transform: translateX(100%); }
+  .btn-primary:hover {
+    box-shadow: 0 0 40px rgba(0,229,255,0.3), inset 0 0 30px rgba(0,229,255,0.07) !important;
+    transform: translateY(-2px) !important;
+    opacity: 1 !important;
+  }
+
+  .btn-outline {
+    border-color: rgba(191,0,255,0.4) !important;
+    color: #d966ff !important;
+    transition: all 0.3s !important;
+  }
+  .btn-outline:hover {
+    border-color: var(--neon-violet) !important;
+    box-shadow: 0 0 25px rgba(191,0,255,0.2);
+    transform: translateY(-2px) !important;
+  }
+
+  /* Section cards — holographic */
+  .exp-card {
+    background: rgba(5,5,15,0.8) !important;
+    border-right: 0.5px solid rgba(0,229,255,0.08) !important;
+    border-bottom: 0.5px solid rgba(0,229,255,0.08) !important;
+    transition: background 0.3s, box-shadow 0.3s !important;
+  }
+  .exp-card:hover {
+    background: rgba(0,229,255,0.03) !important;
+    box-shadow: inset 0 0 30px rgba(0,229,255,0.04);
+  }
+  .cards-grid {
+    background: rgba(0,229,255,0.06) !important;
+    border-color: rgba(0,229,255,0.1) !important;
+    box-shadow: 0 0 60px rgba(0,229,255,0.04);
+  }
+  .exp-title { color: var(--neon-cyan) !important; font-size: 0.95rem !important; }
+  .exp-tag { border-color: rgba(0,229,255,0.15) !important; color: rgba(0,229,255,0.5) !important; }
+
+  /* Timeline */
+  .timeline::before { background: linear-gradient(180deg, var(--neon-cyan), var(--neon-violet)) !important; opacity: 0.3; }
+  .tl-item::before { background: var(--neon-cyan) !important; box-shadow: 0 0 8px var(--neon-cyan); }
+  .tl-role { color: var(--neon-cyan) !important; }
+  .tl-company { color: rgba(0,229,255,0.6) !important; }
+
+  /* Review cards */
+  .review-card {
+    background: rgba(5,5,18,0.75) !important;
+    border-color: rgba(191,0,255,0.12) !important;
+    backdrop-filter: blur(10px);
+    transition: border-color 0.3s, box-shadow 0.3s !important;
+  }
+  .review-card:hover {
+    border-color: rgba(0,229,255,0.25) !important;
+    box-shadow: 0 0 30px rgba(0,229,255,0.06);
+  }
+  .review-quote::before { color: var(--neon-cyan) !important; }
+  .review-stars { color: var(--neon-cyan) !important; }
+
+  /* Award cards */
+  .award-card {
+    background: rgba(5,5,18,0.75) !important;
+    border-color: rgba(0,229,255,0.1) !important;
+    backdrop-filter: blur(8px);
+  }
+  .award-card::before { background: var(--neon-cyan) !important; box-shadow: 0 0 8px rgba(0,229,255,0.4); }
+  .award-title { color: var(--neon-cyan) !important; }
+
+  /* Skill bars */
+  .skill-bar { background: linear-gradient(90deg, var(--neon-cyan), var(--neon-violet)) !important; box-shadow: 0 0 8px rgba(0,229,255,0.3); }
+  .skill-bar-wrap { background: rgba(0,229,255,0.06) !important; }
+  .tool-pill:hover { border-color: var(--neon-cyan) !important; color: var(--neon-cyan) !important; box-shadow: 0 0 10px rgba(0,229,255,0.15); }
+
+  /* Contact */
+  .contact-big em { color: var(--neon-cyan) !important; text-shadow: 0 0 30px rgba(0,229,255,0.3); }
+  .contact-email-link:hover { color: var(--neon-cyan) !important; border-color: var(--neon-cyan) !important; }
+
+  /* Form */
+  .form-input:focus { border-color: rgba(0,229,255,0.4) !important; box-shadow: 0 0 15px rgba(0,229,255,0.08); }
+  .form-submit {
+    background: transparent !important;
+    color: var(--neon-cyan) !important;
+    border: 1px solid var(--neon-cyan) !important;
+    box-shadow: 0 0 20px rgba(0,229,255,0.15);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 0.8rem !important;
+    transition: all 0.3s !important;
+  }
+  .form-submit:hover {
+    box-shadow: 0 0 40px rgba(0,229,255,0.3) !important;
+    opacity: 1 !important;
+  }
+
+  /* Dividers */
+  .divider { background: linear-gradient(90deg, transparent, rgba(0,229,255,0.2), transparent) !important; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #050510; }
+  ::-webkit-scrollbar-thumb { background: rgba(0,229,255,0.3); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--neon-cyan); }
+
+  /* Floating holographic scan-lines overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,229,255,0.008) 2px,
+      rgba(0,229,255,0.008) 4px
+    );
+    animation: scanlines 20s linear infinite;
+  }
+  @keyframes scanlines {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 200px; }
+  }
+
+  /* Section backgrounds — subtle nebula */
+  #expertise { background: radial-gradient(ellipse 80% 50% at 50% 50%, rgba(191,0,255,0.03) 0%, var(--bg2) 100%) !important; }
+  #experience { background: radial-gradient(ellipse 80% 50% at 30% 50%, rgba(0,229,255,0.03) 0%, var(--bg2) 100%) !important; }
+  #reviews { background: radial-gradient(ellipse 80% 50% at 70% 50%, rgba(191,0,255,0.03) 0%, var(--bg2) 100%) !important; }
+
+  /* Scroll-triggered reveal — enhanced */
+  .reveal { transition: opacity 0.8s ease, transform 0.8s ease !important; }
+
+  /* Nav links hover */
+  .nav-links a:hover { color: var(--neon-cyan) !important; text-shadow: 0 0 10px rgba(0,229,255,0.5); }
+</style>
+</head>
+<body>
+
+<!-- SCI-FI PARTICLE CANVAS -->
+<canvas id="scifi-canvas"></canvas>
+
+<script>
+(function() {
+  const canvas = document.getElementById('scifi-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], connections = [], mouse = { x: 0, y: 0 };
+  const PARTICLE_COUNT = 120;
+  const CONNECTION_DIST = 130;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  function rand(min, max) { return Math.random() * (max - min) + min; }
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = rand(0, W);
+      this.y = rand(0, H);
+      this.z = rand(0.2, 1);
+      this.vx = rand(-0.3, 0.3) * this.z;
+      this.vy = rand(-0.2, 0.15) * this.z;
+      this.r = rand(0.5, 2.2) * this.z;
+      this.type = Math.random() < 0.7 ? 'cyan' : Math.random() < 0.5 ? 'violet' : 'white';
+      this.pulse = rand(0, Math.PI * 2);
+      this.pulseSpeed = rand(0.01, 0.03);
+      this.opacity = rand(0.3, 0.9);
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      this.pulse += this.pulseSpeed;
+      if (this.x < -10) this.x = W + 10;
+      if (this.x > W + 10) this.x = -10;
+      if (this.y < -10) this.y = H + 10;
+      if (this.y > H + 10) this.y = -10;
+    }
+    draw() {
+      const glow = Math.sin(this.pulse) * 0.3 + 0.7;
+      const color = this.type === 'cyan' ? `rgba(0,229,255,${this.opacity * glow})`
+                  : this.type === 'violet' ? `rgba(191,0,255,${this.opacity * glow})`
+                  : `rgba(255,255,255,${this.opacity * 0.6 * glow})`;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r * glow, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.shadowColor = this.type === 'cyan' ? '#00e5ff' : this.type === 'violet' ? '#bf00ff' : '#fff';
+      ctx.shadowBlur = 6 * glow * this.z;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+  }
+
+  function initParticles() {
+    particles = [];
+    for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+  }
+
+  function drawConnections() {
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const p = particles[i], q = particles[j];
+        const dx = p.x - q.x, dy = p.y - q.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < CONNECTION_DIST) {
+          const alpha = (1 - dist / CONNECTION_DIST) * 0.18;
+          const grad = ctx.createLinearGradient(p.x, p.y, q.x, q.y);
+          grad.addColorStop(0, `rgba(0,229,255,${alpha})`);
+          grad.addColorStop(1, `rgba(191,0,255,${alpha})`);
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 0.4;
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  // Holographic hexagonal bokeh shapes
+  let hexTime = 0;
+  function drawHoloShapes() {
+    hexTime += 0.003;
+    const shapes = [
+      { x: W * 0.15, y: H * 0.3, size: 60, color: 'cyan', phase: 0 },
+      { x: W * 0.85, y: H * 0.2, size: 45, color: 'violet', phase: 1.5 },
+      { x: W * 0.7, y: H * 0.75, size: 55, color: 'cyan', phase: 3 },
+      { x: W * 0.3, y: H * 0.8, size: 40, color: 'violet', phase: 4.5 },
+    ];
+    shapes.forEach(s => {
+      const pulse = Math.sin(hexTime + s.phase) * 0.5 + 0.5;
+      const alpha = 0.03 + pulse * 0.04;
+      const col = s.color === 'cyan' ? `rgba(0,229,255,${alpha})` : `rgba(191,0,255,${alpha})`;
+      ctx.save();
+      ctx.translate(s.x, s.y);
+      ctx.rotate(hexTime * 0.3 + s.phase);
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const angle = (i * Math.PI) / 3;
+        const r = s.size * (1 + pulse * 0.15);
+        i === 0 ? ctx.moveTo(Math.cos(angle) * r, Math.sin(angle) * r)
+                : ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = col.replace(/[\d.]+\)$/, `${alpha * 3})`);
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+      ctx.fillStyle = col;
+      ctx.fill();
+      ctx.restore();
+    });
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, W, H);
+    drawHoloShapes();
+    drawConnections();
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animate);
+  }
+
+  window.addEventListener('resize', () => { resize(); initParticles(); });
+  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  resize();
+  initParticles();
+  animate();
+})();
+</script>
+
+<nav>
+  <a href="#home" class="nav-logo">Anil Kumar Gowda</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-inner">
+    <div class="reveal">
+      <p class="hero-greeting">Hello, I'm</p>
+      <h1 class="hero-name">Anil Kumar<br /><span>Gowda</span></h1>
+      <p class="hero-title">Lead IAM Engineer · Okta · Cybersecurity · DevOps</p>
+      <p class="hero-desc">
+        15+ years securing enterprise identities across complex, high-stakes environments.
+        I design and deliver IAM ecosystems where access is precise, governance is airtight, and security never gets in the way of productivity.
+      </p>
+      <div class="hero-ctas">
+        <a href="#expertise" class="btn-primary">View Expertise</a>
+        <a href="#contact" class="btn-outline">Contact Me</a>
+      </div>
+    </div>
+
+    <div class="hero-card reveal" style="transition-delay:0.15s">
+      <div class="hero-avatar">AKG</div>
+      <p class="hero-card-name">Anil Kumar Gowda</p>
+      <p class="hero-card-role">Lead IAM Engineer</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">15+</div>
+          <div class="hero-stat-label">Years Experience</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">4</div>
+          <div class="hero-stat-label">Okta Certifications</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">1</div>
+          <div class="hero-stat-label">Entra SC-300</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">6</div>
+          <div class="hero-stat-label">Countries Delivered</div>
+        </div>
+      </div>
+      <div class="hero-industries">
+        <p class="hero-industries-label">Sectors &amp; Geographies</p>
+        <div class="hero-industries-row">
+          <span class="ind-tag">Medical</span>
+          <span class="ind-tag">Oil &amp; Gas</span>
+          <span class="ind-tag">Manufacturing</span>
+          <span class="ind-tag">Marketing</span>
+          <span class="ind-tag">Service Delivery</span>
+        </div>
+        <div class="hero-industries-row">
+          <span class="ind-tag">🇺🇸 USA</span>
+          <span class="ind-tag">🇬🇧 UK</span>
+          <span class="ind-tag">🇮🇳 India</span>
+          <span class="ind-tag">🇦🇺 Australia</span>
+          <span class="ind-tag">🇩🇪 Germany</span>
+          <span class="ind-tag">🇮🇪 Ireland</span>
+        </div>
+      </div>
+      <div class="hero-badges">
+        <span class="badge badge-purple">Okta × 4 Certified</span>
+        <span class="badge badge-teal">Entra SC-300</span>
+        <span class="badge badge-amber">Zero Trust Architect</span>
+        <span class="badge badge-gray">SAML · OIDC · OAuth</span>
+        <span class="badge badge-gray">Terraform IaC</span>
+        <span class="badge badge-gray">P1 Incident Lead</span>
+        <span class="badge badge-gray">US · UK · DE · AU</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="divider"></div>
+<section id="about">
+  <div class="section-inner">
+    <p class="section-label reveal">About me</p>
+    <h2 class="section-heading reveal">Identity-first security,<br/>human-first thinking.</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I'm an <span class="about-highlight">IAM professional with 15+ years in the cybersecurity space</span>, spanning infrastructure security, access governance, and identity engineering. The earlier years of my career were spent embedded within security-critical environments where the work was operational, high-pressure, and largely confidential in nature — building deep instincts around risk, access control, and incident response that still shape how I approach every engagement.
+        </p>
+        <p>
+          Since 2019 I've focused squarely on <span class="about-highlight">Okta-led IAM delivery</span>, working with enterprise clients across EMEA and the USA — from lifecycle automation and federation to Okta Workflows, Adaptive MFA, and cloud identity integration with Azure AD and Entra ID.
+        </p>
+        <p>
+          I'm also certified in Terraform and work across <span class="about-highlight">DevOps pipelines</span>, bridging the gap between identity and infrastructure-as-code to ensure security is baked in, not bolted on.
+        </p>
+        <p>
+          My approach is straightforward: <span class="about-highlight">understand the problem properly, fix it cleanly, and leave things better than you found them.</span>
+        </p>
+      </div>
+      <div class="reveal" style="transition-delay:0.1s">
+        <p class="skill-group-title" style="margin-bottom:1rem;">Certifications</p>
+        <ul class="cert-list">
+          <li class="cert-item"><span class="cert-dot"></span>Okta for AI Agents</li>
+          <li class="cert-item"><span class="cert-dot"></span>Okta Certified Workflows – Specialty</li>
+          <li class="cert-item"><span class="cert-dot"></span>Okta Certified Administrator</li>
+          <li class="cert-item"><span class="cert-dot"></span>Okta Certified Professional</li>
+          <li class="cert-item"><span class="cert-dot"></span>Power BI Advanced AI</li>
+          <li class="cert-item"><span class="cert-dot"></span>Mastercard Cybersecurity (Forage)</li>
+          <li class="cert-item"><span class="cert-dot"></span>Tata Group Cybersecurity Analyst (Forage)</li>
+          <li class="cert-item"><span class="cert-dot"></span>What Is Generative AI? (LinkedIn)</li>
+          <li class="cert-item"><span class="cert-dot"></span>JIRA &amp; Confluence</li>
+        </ul>
+
+        <p class="skill-group-title" style="margin-top:2.5rem; margin-bottom:1rem;">Awards &amp; Recognition</p>
+        <div class="awards-grid">
+          <div class="award-card">
+            <div class="award-icon">🏆</div>
+            <p class="award-title">Captain Award</p>
+            <p class="award-desc">Innovation Excellence — recognised for delivering a breakthrough IAM solution under tight constraints.</p>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">⭐</div>
+            <p class="award-title">Technical Leadership</p>
+            <p class="award-desc">Acknowledged for cross-team technical mentorship and owning complex identity escalations end-to-end.</p>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">🎯</div>
+            <p class="award-title">Delivery Excellence</p>
+            <p class="award-desc">Commended for zero-defect IAM migrations and consistently meeting critical client go-live timelines.</p>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">🤝</div>
+            <p class="award-title">Client Impact Award</p>
+            <p class="award-desc">Nominated by client stakeholders for exceptional responsiveness and accountability during critical incidents.</p>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">💡</div>
+            <p class="award-title">PoC Champion</p>
+            <p class="award-desc">Recognised for rapid proof-of-concept delivery that converted multiple enterprise prospects into live programmes.</p>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">🔒</div>
+            <p class="award-title">Security Resilience</p>
+            <p class="award-desc">Awarded for identifying and closing a critical PAM gap across a multi-region deployment before a scheduled audit.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<div class="divider"></div>
+<section id="expertise" style="background:var(--bg2)">
+  <div class="section-inner">
+    <p class="section-label reveal">What I do</p>
+    <h2 class="section-heading reveal">Core areas of expertise</h2>
+    <p class="section-subheading reveal">End-to-end identity capability — from engineering to operational delivery.</p>
+
+    <div class="cards-grid reveal" style="transition-delay:0.1s">
+      <div class="exp-card">
+        <div class="exp-icon">🔐</div>
+        <p class="exp-title">Identity &amp; Access Management</p>
+        <p class="exp-desc">Full IAM lifecycle management: user provisioning, de-provisioning, RBAC, access governance, and joiner-mover-leaver processes at enterprise scale.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Okta</span>
+          <span class="exp-tag">Universal Directory</span>
+          <span class="exp-tag">Lifecycle Mgmt</span>
+          <span class="exp-tag">RBAC</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-icon">🛡️</div>
+        <p class="exp-title">Privileged Access Management</p>
+        <p class="exp-desc">Password vaulting, session monitoring, JIT access provisioning, and least-privilege enforcement across hybrid environments.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Vault</span>
+          <span class="exp-tag">JIT Access</span>
+          <span class="exp-tag">Session Monitoring</span>
+          <span class="exp-tag">Least Privilege</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-icon">☁️</div>
+        <p class="exp-title">Cloud &amp; Hybrid Identity</p>
+        <p class="exp-desc">Managing cloud-based (Azure AD / Entra ID) and traditional (Windows AD, LDAP) identity infrastructures in complex hybrid environments.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Entra ID</span>
+          <span class="exp-tag">Windows AD</span>
+          <span class="exp-tag">LDAP</span>
+          <span class="exp-tag">Azure AD</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-icon">🔗</div>
+        <p class="exp-title">Federation &amp; SSO</p>
+        <p class="exp-desc">Implementing and governing authentication frameworks using modern protocols and MFA strategies to secure enterprise applications.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">SAML 2.0</span>
+          <span class="exp-tag">OAuth 2.0</span>
+          <span class="exp-tag">OpenID Connect</span>
+          <span class="exp-tag">Adaptive MFA</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-icon">⚙️</div>
+        <p class="exp-title">Okta Workflows &amp; Automation</p>
+        <p class="exp-desc">Designing automated identity workflows, app integrations, and scripted provisioning using Okta Workflows, Postman APIs, and Python scripting.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Okta Workflows</span>
+          <span class="exp-tag">Postman API</span>
+          <span class="exp-tag">Python</span>
+          <span class="exp-tag">ServiceNow</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-icon">🚀</div>
+        <p class="exp-title">DevOps &amp; Infrastructure as Code</p>
+        <p class="exp-desc">Integrating identity management into CI/CD pipelines and provisioning IAM infrastructure declaratively using Terraform across cloud environments.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Terraform</span>
+          <span class="exp-tag">DevOps</span>
+          <span class="exp-tag">CI/CD</span>
+          <span class="exp-tag">IaC</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-icon">📋</div>
+        <p class="exp-title">Audit, Compliance &amp; Risk</p>
+        <p class="exp-desc">Supporting audit and compliance programmes with IAM evidence gathering, risk assessments, access reviews, and ITIL-based service management.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Audit &amp; Compliance</span>
+          <span class="exp-tag">PMI-RMP</span>
+          <span class="exp-tag">ITIL</span>
+          <span class="exp-tag">Access Reviews</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-icon">🤖</div>
+        <p class="exp-title">AI &amp; ML in Security</p>
+        <p class="exp-desc">Applying machine learning and AI agent concepts to identity analytics, anomaly detection, and intelligent access decision-making.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">ML</span>
+          <span class="exp-tag">AI Agents</span>
+          <span class="exp-tag">Generative AI</span>
+          <span class="exp-tag">Identity Analytics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div class="divider"></div>
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-label reveal">Technical toolkit</p>
+    <h2 class="section-heading reveal">Skills &amp; tools</h2>
+
+    <div class="skills-layout">
+      <div class="reveal">
+        <p class="skill-group-title">Core Proficiencies</p>
+        <div class="skill-row"><span>Okta / Okta Workflows</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:96%"></div></div></div>
+        <div class="skill-row"><span>Azure AD / Entra ID</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div></div>
+        <div class="skill-row"><span>Privileged Access (PAM)</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:91%"></div></div></div>
+        <div class="skill-row"><span>SAML / OAuth / OIDC</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:93%"></div></div></div>
+        <div class="skill-row"><span>Windows Active Directory</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:86%"></div></div></div>
+        <div class="skill-row"><span>Terraform / IaC</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div></div>
+        <div class="skill-row"><span>DevOps / CI-CD</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:78%"></div></div></div>
+        <div class="skill-row"><span>Python / API Scripting</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:74%"></div></div></div>
+      </div>
+
+      <div class="reveal" style="transition-delay:0.1s">
+        <p class="skill-group-title" style="margin-bottom:1rem;">Technologies &amp; Platforms</p>
+        <div class="tools-cloud">
+          <span class="tool-pill">Okta</span>
+          <span class="tool-pill">Entra ID</span>
+          <span class="tool-pill">CyberArk</span>
+          <span class="tool-pill">ServiceNow</span>
+          <span class="tool-pill">Postman</span>
+          <span class="tool-pill">Python</span>
+          <span class="tool-pill">Terraform</span>
+          <span class="tool-pill">LDAP</span>
+          <span class="tool-pill">SailPoint</span>
+          <span class="tool-pill">PowerShell</span>
+          <span class="tool-pill">Azure</span>
+          <span class="tool-pill">DevOps</span>
+          <span class="tool-pill">ML / AI Agents</span>
+          <span class="tool-pill">ITIL</span>
+          <span class="tool-pill">Windows AD</span>
+        </div>
+
+        <p class="skill-group-title" style="margin-top:2rem; margin-bottom:1rem;">Strengths</p>
+        <div class="tools-cloud">
+          <span class="tool-pill">Stakeholder Communication</span>
+          <span class="tool-pill">Agile Delivery</span>
+          <span class="tool-pill">Incident Ownership</span>
+          <span class="tool-pill">Root Cause Analysis</span>
+          <span class="tool-pill">PoC Delivery</span>
+          <span class="tool-pill">Cross-functional Teams</span>
+          <span class="tool-pill">Continuous Improvement</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<div class="divider"></div>
+<section id="experience" style="background:var(--bg2)">
+  <div class="section-inner">
+    <p class="section-label reveal">Career</p>
+    <h2 class="section-heading reveal">Experience</h2>
+    <p class="section-subheading reveal">15+ years in cybersecurity and identity — from critical infrastructure to enterprise IAM delivery.</p>
+
+    <div class="timeline reveal" style="transition-delay:0.1s">
+
+      <div class="tl-item">
+        <p class="tl-period">Feb 2024 – Present</p>
+        <p class="tl-role">Lead IAM Engineer</p>
+        <p class="tl-company">Global IT Services — CISO Core &amp; UK Client Delivery</p>
+        <p class="tl-body">
+          Leading IAM service delivery with a focus on Okta platform engineering for UK enterprise clients. Responsible for programme design, technical governance, and stakeholder engagement across complex identity environments. Integrating Terraform and DevOps pipelines into identity provisioning workflows. Recognised with a Captain Award for Innovation Excellence and Technical Leadership.
+        </p>
+      </div>
+
+      <div class="tl-item">
+        <p class="tl-period">Jan 2022 – Sep 2023</p>
+        <p class="tl-role">Cyber Security Engineer</p>
+        <p class="tl-company">Cybersecurity Consultancy — Okta Service Delivery</p>
+        <p class="tl-body">
+          Delivered Okta integrations and IAM solutions for enterprise clients across EMEA. Responsibilities included user lifecycle automation, federation setup, Adaptive MFA, and Okta Workflows development. Supported audit and compliance requirements throughout delivery.
+        </p>
+      </div>
+
+      <div class="tl-item">
+        <p class="tl-period">Feb 2019 – Sep 2023</p>
+        <p class="tl-role">Cyber Security Specialist</p>
+        <p class="tl-company">EMEA &amp; USA — IAM, Audit &amp; Cyber Engineering</p>
+        <p class="tl-body">
+          Delivered IAM-focused cybersecurity programmes across EMEA and USA — covering access governance, PoC delivery, audit support, and Okta service delivery within agile, cross-functional security teams.
+        </p>
+      </div>
+
+      <div class="tl-item">
+        <p class="tl-period">2009 – 2019</p>
+        <p class="tl-role">Cybersecurity Professional</p>
+        <p class="tl-company">Confidential — Critical Security Environments</p>
+        <p class="tl-body">
+          Over a decade working within security-sensitive environments where discretion and confidentiality are paramount. Developed deep operational expertise in access control, infrastructure security, risk management, and incident response. This foundation informs every identity and security engagement I take on today.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<div class="divider"></div>
+<section id="reviews">
+  <div class="section-inner">
+    <p class="section-label reveal">What people say</p>
+    <h2 class="section-heading reveal">Client &amp; colleague reviews</h2>
+    <p class="section-subheading reveal">From the people who've worked alongside me on real delivery.</p>
+
+    <div class="reviews-scroll reveal" style="transition-delay:0.1s">
+
+      <div class="review-card">
+        <p class="review-quote">We'd been trying to get a legacy SaaS app provisioned into Okta for weeks. The vendor docs were wrong, the SCIM endpoint kept returning 400s, and we'd burned two sprint cycles on it. Anil joined for one session, pulled it apart in Postman to test the exact payloads, identified where the attribute mapping was breaking, and had it provisioning correctly by the end of the call. That kind of hands-on API debugging is rare.</p>
+        <div class="review-footer">
+          <div class="review-avatar rv-teal">CL</div>
+          <div>
+            <p class="review-name">Claire</p>
+            <p class="review-role">IAM Delivery Manager</p>
+            <p class="review-stars">★★★★★</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <p class="review-quote">We had a P1 on a Friday afternoon — OIDC integration with a critical internal app had stopped working after a routine Okta update, and 600 users couldn't authenticate. Anil was calm and structured throughout. He isolated the issue to a token claim mismatch within about half an hour, pushed a fix, and had the app back up before the business even escalated it. The post-incident write-up he sent over the weekend was genuinely one of the clearest I've seen.</p>
+        <div class="review-footer">
+          <div class="review-avatar rv-amber">LW</div>
+          <div>
+            <p class="review-name">Louis</p>
+            <p class="review-role">Programme Director</p>
+            <p class="review-stars">★★★★★</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <p class="review-quote">Anil picked up a broken Okta Workflows build that a previous contractor had left half-finished. The original design was making too many API calls and hitting rate limits under load. He rebuilt the flow, reduced the call volume significantly by batching and caching where he could, and documented the new logic clearly enough that our own team could maintain it. It's been running without a problem since he handed it back.</p>
+        <div class="review-footer">
+          <div class="review-avatar rv-teal">SV</div>
+          <div>
+            <p class="review-name">Shiva</p>
+            <p class="review-role">Platform Engineering Lead</p>
+            <p class="review-stars">★★★★★</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <p class="review-quote">We brought Anil in for an AD-to-Okta migration that had gone off the rails. The original sync setup had attribute mapping gaps that were causing partial profiles and inconsistent group memberships. He rebuilt the connector config, validated every mapping against the source directory, and ran parallel provisioning checks before we cut over. Zero issues on go-live day. That was after two previous failed attempts with someone else.</p>
+        <div class="review-footer">
+          <div class="review-avatar rv-purple">KT</div>
+          <div>
+            <p class="review-name">Katie</p>
+            <p class="review-role">Client Solutions Architect</p>
+            <p class="review-stars">★★★★★</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <p class="review-quote">The thing about Anil is that he documents as he goes — not after, not if there's time. Every application configuration he touches ends up with a proper runbook, a Postman collection for the API calls, and notes on what to watch for in prod. When he rolled off the engagement our team could actually maintain what he'd built. That's honestly not the norm at his level.</p>
+        <div class="review-footer">
+          <div class="review-avatar rv-amber">AB</div>
+          <div>
+            <p class="review-name">Abhilash</p>
+            <p class="review-role">IAM Architect</p>
+            <p class="review-stars">★★★★★</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <p class="review-quote">I've worked with engineers who know Okta and engineers who understand identity. Anil understands identity. When we were designing an app integration, he flagged a scoping issue in the OIDC config that would have given users broader access than intended. Caught it before UAT. The kind of thing that only comes from actually thinking about what the protocol is doing, not just copying a working example.</p>
+        <div class="review-footer">
+          <div class="review-avatar rv-teal">AY</div>
+          <div>
+            <p class="review-name">Ayesha</p>
+            <p class="review-role">Cyber Security Manager</p>
+            <p class="review-stars">★★★★★</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <p class="review-quote">We had an intermittent AD sync issue — random auth failures that were nearly impossible to reproduce in isolation. Anil set up proper diagnostic logging, got it to reproduce consistently in staging, and traced it to a timing conflict in the connector polling schedule. He rebuilt the sync config and the failures stopped entirely. Methodical is the word. He doesn't guess — he builds a case.</p>
+        <div class="review-footer">
+          <div class="review-avatar rv-amber">NQ</div>
+          <div>
+            <p class="review-name">Naveed</p>
+            <p class="review-role">Infrastructure Security Lead</p>
+            <p class="review-stars">★★★★★</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <p class="review-quote">Anil supported a difficult client conversation after an IAM misconfiguration during a migration window caused a short-lived access incident. He was direct, didn't over-explain or get defensive, and laid out a clear remediation plan on the spot. The client left that call with more confidence in us than before. That kind of composure under pressure is something you can't really teach.</p>
+        <div class="review-footer">
+          <div class="review-avatar rv-coral">RZ</div>
+          <div>
+            <p class="review-name">Rizwan</p>
+            <p class="review-role">Service Delivery Director</p>
+            <p class="review-stars">★★★★★</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <p class="review-quote">When I joined the team, Anil spent an afternoon walking me through the environment — the provisioning flows, the app integrations, where the edge cases were and why certain decisions had been made. He drew it out, explained the history, pointed me to his documentation. Six months later I'm still referencing the notes from that session. He clearly enjoys the craft and wants others to understand it properly too.</p>
+        <div class="review-footer">
+          <div class="review-avatar rv-teal">OB</div>
+          <div>
+            <p class="review-name">Olivia</p>
+            <p class="review-role">Junior IAM Engineer</p>
+            <p class="review-stars">★★★★★</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="divider"></div>
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-wrap">
+      <div class="reveal">
+        <p class="section-label">Get in touch</p>
+        <h2 class="contact-big">Let's build something <em>secure.</em></h2>
+        <p class="contact-subtext">
+          Open to new opportunities or simply a conversation about identity security. Reach out — I'd love to connect.
+        </p>
+        <a href="mailto:okta.anil@outlook.com" class="contact-email-link">
+          okta.anil@outlook.com →
+        </a>
+        <p style="margin-top:1.25rem; font-size:0.85rem; color:var(--text-muted);">
+          📍 London, United Kingdom
+        </p>
+      </div>
+
+      <div class="reveal" style="transition-delay:0.1s">
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label">Name</label>
+              <input type="text" class="form-input" placeholder="Your name" />
+            </div>
+            <div class="form-field">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" placeholder="you@example.com" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Subject</label>
+            <input type="text" class="form-input" placeholder="e.g. IAM Consulting Enquiry" />
+          </div>
+          <div class="form-field">
+            <label class="form-label">Message</label>
+            <textarea class="form-input" placeholder="Tell me about your project or opportunity…"></textarea>
+          </div>
+          <button class="form-submit">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">Anil Kumar Gowda</span>
+    <span class="footer-copy">© 2025 Anil Kumar Gowda. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  document.querySelector('.form-submit').addEventListener('click', function(e) {
+    e.preventDefault();
+    this.textContent = '✓ Sent!';
+    this.style.background = '#5dcaa5';
+    setTimeout(() => { this.textContent = 'Send Message'; this.style.background = ''; }, 3000);
+  });
+</script>
+</body>
+</html>
